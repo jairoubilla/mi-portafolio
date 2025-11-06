@@ -1,12 +1,11 @@
 <template>
     <nav class="navbar">
-            <div class="navbar-menu">
-                <ul>
-<!--Se coloco el operador v-bind al atributo href utilizando su minima expreción el operador : / y se soluciono el enlace a las distintas secciones-->
-                    <a v-for="nav in navegacion" :key="nav.nombre" :href="nav.enlace" class="nav-item" >{{nav.nombre}}</a>  
-                </ul>
-            </div>
-        </nav>
+        <div class="navbar-menu">
+            <ul>
+                <a v-for="nav in navegacion" :key="nav.nombre" :href="nav.enlace" class="nav-item" >{{nav.nombre}}</a>  
+            </ul>
+        </div>
+    </nav>
 </template>
 
 <script setup>
@@ -22,46 +21,63 @@ const navegacion= ref([
 
 <style scoped>
 .navbar {
-    background-color: var(--vt-c-indigo); /* Establece el color de fondo usando una variable CSS */
-    color: #fff; /* Establece el color del texto en blanco */
-    padding: 0.5rem 1rem; /* Añade un padding de 0.5rem arriba y abajo, y 1rem a los lados */
-    align-items: center; /* Centra verticalmente los elementos dentro de la navbar */
-}
-
-.navbar-item {
-    color: #fff; /* Establece el color del texto en blanco */
-    text-decoration: none; /* Elimina el subrayado de los enlaces */
-    margin-right: 1rem; /* Añade un margen derecho de 1rem entre los elementos */
+    /* Usamos el gris oscuro para que destaque sutilmente sobre el fondo negro principal */
+    background-color: var(--palette-black-secondary); 
+    color: var(--palette-white);
+    padding: 1rem;
+    display: flex;
+    justify-content: flex-end; /* Alinea todo a la derecha */
+    align-items: center;
+    /* Agregamos un borde inferior sutil */
+    border-bottom: 1px solid var(--color-border);
+    /* Opcional: hacer la barra pegajosa al hacer scroll */
+    position: sticky;
+    top: 0;
+    z-index: 100; /* Asegura que quede por encima de otros elementos */
 }
 
 .navbar-menu {
-    display: flex; /* Organiza los elementos en línea usando flexbox */
-    justify-content: flex-end; /* Alinea los elementos al final de la navbar */
+    display: flex;
+    align-items: center;
 }
 
-.nav-list {
-    list-style: none; /* Elimina los puntos o números de las listas */
+.navbar-menu ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1rem; /* Espacio entre los enlaces */
 }
 
 a {
-    border: 1px solid; /* Añade un borde sólido de 1px */
-    border-color: hsla(160, 100%, 37%, 0.2); /* Define el color del borde usando hsla */
-    border-radius: 5px; /* Redondea las esquinas del borde */
-    text-decoration: none; /* Elimina el subrayado de los enlaces */
-    transition: 0.4s; /* Añade una transición suave de 0.4s para los cambios de estilo */
-    padding: 5px; /* Añade un padding de 5px alrededor del contenido */
+    color: var(--palette-white); /* Texto blanco por defecto */
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent; /* Borde transparente por defecto para evitar saltos */
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-weight: 500;
 }
 
 a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2); /* Cambia el color de fondo al pasar el mouse sobre un enlace */
+    /* Al pasar el mouse: borde rojo, texto rojo y fondo ligeramente rojizo */
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background-color: rgba(255, 59, 63, 0.1); 
 }
 
 @media (max-width: 768px) {
-  .navbar-menu {
-    display: flex; /* Organiza los elementos en línea usando flexbox */
-    justify-content: flex-end; /* Alinea los elementos al final de la navbar */
-    width: 100%; /* Asegura que la navbar ocupe el 100% del ancho en pantallas pequeñas */
-  }
+.navbar {
+      justify-content: center; /* Centrar en móviles */
 }
-
+.navbar-menu ul {
+    flex-wrap: wrap; /* Permitir que los enlaces bajen si no caben */
+    justify-content: center;
+    gap: 0.5rem;
+}
+a {
+    font-size: 0.9rem; /* Un poco más pequeño en móviles */
+    padding: 0.4rem 0.8rem;
+}
+}
 </style>

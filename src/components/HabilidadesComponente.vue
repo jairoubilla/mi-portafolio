@@ -206,15 +206,9 @@ const habilidades = ref([
 <style scoped>
 .skills-contenedor {
     padding: 2rem;
-    /*Fondo cargado desde una imagen estatica en Assets*/
-    /* background-image: url('/src/assets/fondo-proyectos.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat; */
-    /*Fondo con gradiente*/
-    background: linear-gradient(-45deg, #021526, #03346E, #6EACDA, #E2E2B6);
-    /*Fondo con color solido*/
-    /* background-color: rgb(28, 41, 52); */
+    /* Usamos el gradiente de base o un color sólido del tema */
+    /* background: linear-gradient(-45deg, #021526, #03346E, #6EACDA, #E2E2B6); <-- OLD */
+    background-color: var(--color-background); /* Fondo negro principal */
 }
 
 .skills-categoria {
@@ -226,8 +220,7 @@ const habilidades = ref([
     justify-content: left;
     margin-bottom: 10px;
     font-size: 1.5em;
-    color: aliceblue;
-    font-size: 1.5em;
+    color: var(--color-heading); /* Texto blanco para títulos */
     font-weight: bold;
 }
 
@@ -243,16 +236,22 @@ const habilidades = ref([
     justify-content: center;
     align-items: center;
     gap: 10px;
-    background-color: rgba(241, 245, 243, 0.856);
-    padding: 0.3em;
+    /* Fondo oscuro para las tarjetas de habilidad */
+    background-color: var(--color-background-soft); 
+    padding: 0.5em;
     border-radius: 8px;
-    box-shadow: 0px 4px 12px rgba(2, 151, 151, 0.963);
+    /* Sombra sutil o borde rojo */
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2); 
+    border: 1px solid var(--color-border);
     flex: 1 1 200px;
     max-width: 250px;
+    transition: all 0.3s ease; /* Transición más suave para todo */
 }
 
 .skill:hover {
-    background-color: rgba(2, 151, 151, 0.963);
+    /* Al pasar el mouse, fondo rojo intenso y texto blanco */
+    background-color: var(--color-accent); 
+    transform: translateY(-5px); /* Pequeño efecto de elevación */
 }
 
 .skill img {
@@ -262,12 +261,12 @@ const habilidades = ref([
 
 .skill span {
     font-size: 1em;
-    color: #333;
+    color: var(--color-text); /* Texto gris claro por defecto */
+    transition: color 0.3s ease;
 }
 
-.skill:hover {
-    font-size: 1.3em;
-    transition: 2s ease;
+.skill:hover span {
+    color: var(--palette-white); /* Texto blanco al hacer hover sobre fondo rojo */
 }
 
 @media (max-width: 768px) {

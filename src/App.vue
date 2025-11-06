@@ -1,14 +1,16 @@
 <script setup>
 import NavBar from './components/NavBar.vue';
 import DatosPersonales from './components/DatosPersonales.vue';
-import Educacion from './components/EducacionComponente.vue';
+import EducacionComponente from './components/EducacionComponente.vue';
 import ExperienciaComponente from './components/ExperienciaComponente.vue';
 import ProyectosComponente from './components/ProyectosComponente.vue';
 import HabilidadesComponente from './components/HabilidadesComponente.vue';
 import InteresesComponente from './components/InteresesComponente.vue';
+import FondoLava from './components/FondoLava.vue';
 </script>
 
 <template>
+    <FondoLava />
     <header id="top">
         <!--Barra de Navegacion-->
         <NavBar />
@@ -20,7 +22,7 @@ import InteresesComponente from './components/InteresesComponente.vue';
         <section id="educacion">
             <h2>Educación - Cursos</h2>
             <!--Componente Educación-->
-            <Educacion />
+            <EducacionComponente />
         </section>
         <section id="experiencia">
             <h2>Experiencia</h2>
@@ -45,7 +47,7 @@ import InteresesComponente from './components/InteresesComponente.vue';
     </main>
     <footer>
         <a href="#top">Inicio</a>
-        <p>© 2024 Juan Perez - Portafolio web - tutorial UTN FRSR</p>
+        <p>© 2025 Jairo Wilson Ubilla - Portafolio web - UTN FRSR</p>
     </footer>
 </template>
 

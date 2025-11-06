@@ -10,40 +10,39 @@ import { ref } from 'vue';
 var misProyectos = ref([]);
 //.value es una propiedad que se utiliza para acceder al valor de una referencia reactiva en Vue 3
 misProyectos.value = ([
-    //esto es un array de objetos que contiene información sobre los proyectos
     {
         id: 1,
-        src: proyecto1,
-        titulo: "Aplicación de Reservas para Restaurantes (2023)",
-        descripcion: "Creé una aplicación móvil con Flutter que permite a los usuarios reservar mesas en restaurantes locales",
-        projectoLink: "https://www.google.com.ar",
-        githubLink: "https://github.com/usuario/proyecto"
+        src: proyecto1, // Asegúrate de que la imagen coincida (algo de restaurante/comida)
+        titulo: "Sistema de Gestión para Restaurantes (2024)",
+        descripcion: "Plataforma Full Stack (Node.js, React, MongoDB) para gestión de pedidos en tiempo real, inventario y reservas. Incluye panel administrativo con métricas de ventas.",
+        projectoLink: "https://tu-demo-restaurante.netlify.app", // Reemplaza con link real si tienes
+        githubLink: "https://github.com/jairowilson/restaurant-management"
     },
     {
         id: 2,
-        src: proyecto2,
-        titulo: "Plataforma de E-learning (2022)",
-        descripcion: "Diseñé y desarrollé una plataforma de educación en línea utilizando Django y React. Con diferentes funcionalidades",
-        projectoLink: "https://www.google.com.ar",
-        githubLink: "https://github.com/usuario/proyecto"
+        src: proyecto2, // Imagen relacionada con educación/cursos
+        titulo: "Plataforma de E-learning Interactiva (2023)",
+        descripcion: "Aplicación web educativa con Django y Vue.js. Permite a instructores crear cursos con video, quizzes y seguimiento de progreso de estudiantes.",
+        projectoLink: "https://tu-demo-elearning.vercel.app",
+        githubLink: "https://github.com/jairowilson/elearning-platform"
     },
     {
         id: 3,
-        src: proyecto3,
-        titulo: "Blog Personal con CMS (2022)",
-        descripcion: "Construí un blog personal con un sistema de gestión de contenidos (CMS) personalizado en WordPress.",
-        projectoLink: "https://www.google.com.ar",
-        githubLink: "https://github.com/usuario/proyecto"
+        src: proyecto3, // Imagen tipo blog/noticias
+        titulo: "API RESTful para Blog con CMS Headless (2023)",
+        descripcion: "Backend robusto desarrollado en Java Spring Boot con seguridad JWT. Frontend desacoplado en React para un blog rápido y seguro.",
+        projectoLink: "https://tu-blog-api-docs.herokuapp.com",
+        githubLink: "https://github.com/jairowilson/springboot-blog-api"
     },
     {
         id: 4,
-        src: proyecto4,
-        titulo: "Aplicación de Reservas para Restaurantes (2023)",
-        descripcion: "Creé una aplicación móvil con Flutter que permite a los usuarios reservar mesas en restaurantes locales",
-        projectoLink: "https://www.google.com.ar",
-        githubLink: "https://github.com/usuario/proyecto"
+        src: proyecto4, // Imagen de dashboard o app móvil
+        titulo: "App Móvil de Seguimiento de Gastos (2022)",
+        descripcion: "Aplicación móvil multiplataforma creada con Flutter y Firebase. Permite a usuarios registrar gastos, ver gráficos de consumo y establecer presupuestos.",
+        projectoLink: "https://play.google.com/store/apps/details?id=tu.app.gastos", // Si estuviera publicada
+        githubLink: "https://github.com/jairowilson/expense-tracker-flutter"
     },
-])
+]);
 
 </script>
 
@@ -71,171 +70,100 @@ misProyectos.value = ([
 </template>
 
 <style scoped>
-/*Estilo de fondo de la galeria con un fondo estatico */
-/* .galeria {
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-    background-image: url('/src/assets/fondo-proyectos.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-} */
-
-/* Estilos Fondo Animado de Css de la galería */
-/* La clase 'galeria' es el contenedor principal de la galería de proyectos */
 .galeria {
-    /* Establece el ancho de la galería al 100% del contenedor padre */
     width: 100%;
-    /* Establece la altura de la galería al 100% del contenedor padre */
     height: 100%;
-    /* Utiliza flexbox para organizar los elementos hijos en la galería */
     display: flex;
-    /* Permite que los elementos se ajusten y pasen a la siguiente línea si no caben en una sola fila */
     flex-wrap: wrap;
-    /* Establece un espacio de 20px entre los elementos de la galería */
     gap: 20px;
-    /* Agrega un padding de 20px alrededor de la galería */
     padding: 20px;
-    /* Centra los elementos hijos horizontalmente */
     justify-content: center;
-    /* Aplica un fondo con un degradado de colores */
-    background: linear-gradient(-45deg, #021526, #03346E, #6EACDA, #E2E2B6);
-    /* Ajusta el tamaño del fondo para que cubra el área completa */
-    background-size: 400% 400%;
-    /* Aplica una animación al fondo que dura 15 segundos, tiene una transición suave y se repite infinitamente */
-    animation: gradient 15s ease infinite;
+    /* Usamos el fondo principal del tema en lugar del gradiente antiguo */
+    background-color: var(--color-background); 
 }
 
-/* Define una animación llamada 'gradient' para cambiar la posición del fondo */
-@keyframes gradient {
-
-    /* Al inicio, el fondo está posicionado en el 0% horizontal y 50% vertical */
-    0% {
-        background-position: 0% 50%;
-    }
-
-    /* A la mitad de la animación, el fondo se desplaza al 100% horizontal y 50% vertical */
-    50% {
-        background-position: 100% 50%;
-    }
-
-    /* Al final, el fondo vuelve a la posición inicial */
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-/* La clase 'proyecto' es el contenedor individual de cada proyecto */
 .proyecto {
-    /* Utiliza flexbox para organizar el contenido del proyecto en una columna */
     display: flex;
-    /* Establece la dirección de los elementos en columna */
     flex-direction: column;
-    /* Aplica un borde de 2px sólido y color gris claro (#ddd) alrededor del proyecto */
-    border: 2px solid #ddd;
-    /* Redondea las esquinas del contenedor */
+    border: 1px solid var(--color-border);
     border-radius: 8px;
-    /* Oculta cualquier contenido que se desborde del contenedor */
     overflow: hidden;
-    /* Establece un color de fondo claro para el proyecto */
-    background-color: #f9f9f9;
-    /* Define el ancho máximo del proyecto en 222px */
+    background-color: var(--color-background-soft);
     max-width: 222px;
-    /* Hace que el contenedor se ajuste flexiblemente ocupando al menos 300px de ancho */
     flex: 1 1 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Estilo para las imágenes dentro del contenedor 'proyecto' */
+/* Efecto hover para las tarjetas de proyecto */
+.proyecto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Sombra más profunda */
+    border-color: var(--color-accent); /* Borde rojo al pasar el mouse */
+}
+
 .proyecto img {
-    /* Hace que la imagen ocupe el 100% del ancho del contenedor */
     width: 100%;
-    /* Mantiene la relación de aspecto de la imagen */
     height: auto;
-    /* Asegura que la imagen se muestre como un bloque, sin espacio en línea alrededor */
     display: block;
+    filter: brightness(0.8); 
+    transition: filter 0.3s ease;
 }
 
-/* La clase 'proyecto-info' contiene la información del proyecto */
+.proyecto:hover img {
+    filter: brightness(1); 
+}
+
 .proyecto-info {
-    /* Agrega un padding de 15px alrededor de la información */
     padding: 15px;
-    /* Centra el texto dentro del contenedor */
     text-align: center;
 }
 
-/* Estilo para los títulos de los proyectos */
 .proyecto-info h3 {
-    /* Establece un margen superior e inferior de 10px */
     margin: 10px 0;
-    /* Define el tamaño de la fuente a 1.3em (relativo al tamaño de fuente del contenedor) */
     font-size: 1.3em;
-    /* Aplica un color gris oscuro (#333) al texto */
-    color: #333;
+    color: var(--color-heading); /* Título en blanco */
+    font-weight: bold;
 }
 
-/* Estilo para los párrafos de los proyectos */
 .proyecto-info p {
-    /* Establece un margen superior e inferior de 10px */
     margin: 10px 0;
-    /* Define el tamaño de la fuente a 1em (igual al tamaño de fuente base) */
     font-size: 1em;
-    /* Aplica un color gris (#666) al texto */
-    color: #666;
+    color: var(--color-text); /* Texto descriptivo en gris claro */
 }
 
-/* La clase 'proyecto-links' organiza los enlaces y botones del proyecto */
 .proyecto-links {
-    /* Utiliza flexbox para organizar los enlaces en una columna */
     display: flex;
-    /* Establece la dirección de los elementos en columna */
     flex-direction: column;
-    /* Establece un espacio de 10px entre los elementos */
     gap: 10px;
-    /* Agrega un margen superior de 10px */
     margin-top: 30px;
-
 }
 
-/* Estilo para el botón 'Ver Más' dentro de la clase 'proyecto-links' */
 .proyecto-links .btn-ver-mas {
-    /* Aplica un color de fondo azul (#007BFF) */
-    background-color: #007BFF;
-    /* Aplica un color de texto blanco */
-    color: #fff;
-    /* Agrega un padding de 10px en vertical y 15px en horizontal */
+    /* Botón principal en rojo */
+    background-color: var(--color-accent);
+    color: var(--palette-white);
     padding: 10px 15px;
-    /* Redondea las esquinas del botón */
     border-radius: 5px;
-    /* Elimina el subrayado del texto */
     text-decoration: none;
-    /* Aplica una transición suave al cambiar el color de fondo */
     transition: background-color 0.3s;
-    margin-top: 1rem;
+    font-weight: bold;
 }
 
-/* Estilo para cuando el botón 'Ver Más' es hover */
 .proyecto-links .btn-ver-mas:hover {
-    /* Cambia el color de fondo a un azul más oscuro (#0056b3) */
-    background-color: #0056b3;
+    /* Rojo más oscuro al hacer hover */
+    background-color: var(--palette-red-soft); 
 }
 
-/* Estilo para el enlace a GitHub dentro de la clase 'proyecto-links' */
 .proyecto-links .github-link {
-    /* Aplica un color gris oscuro (#333) al texto */
-    color: #333;
-    /* Elimina el subrayado del texto */
+    /* Enlace secundario en gris, cambia a blanco/rojo al hover */
+    color: var(--palette-grey-mute);
     text-decoration: none;
-    /* Establece el tamaño de fuente a 0.9em (un poco más pequeño que el tamaño base) */
     font-size: 0.9em;
+    transition: color 0.3s ease;
 }
 
-/* Estilo para cuando el enlace a GitHub es hover */
 .proyecto-links .github-link:hover {
-    /* Añade un subrayado al texto */
     text-decoration: underline;
+    color: var(--color-accent); /* Rojo al pasar el mouse */
 }
 </style>
